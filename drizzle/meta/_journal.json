@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1756275443399,
+      "tag": "0000_mean_doctor_spectrum",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1756312564984,
+      "tag": "0001_new_thaddeus_ross",
+      "breakpoints": true
+    }
+  ]
+}
