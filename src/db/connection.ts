@@ -15,8 +15,18 @@ console.log("DB_PORT:", process.env.DB_PORT);
 console.log("DB_NAME:", process.env.DB_NAME);
 
 // Database connection configuration
-const connectionString = process.env.DATABASE_URL || 
+let connectionString = process.env.DATABASE_URL || 
   `postgresql://${process.env.DB_USER || "postgres"}:${process.env.DB_PASSWORD || "password"}@${process.env.DB_HOST || "localhost"}:${process.env.DB_PORT || "5432"}/${process.env.DB_NAME || "ai_quizzer"}`;
+
+// In production (e.g., Render), Postgres often requires SSL/TLS. Ensure sslmode=require.
+const shouldRequireSSL = (process.env.DB_SSL?.toLowerCase() === "true") || process.env.NODE_ENV === "production" || !!process.env.RENDER;
+if (shouldRequireSSL) {
+  const hasQuery = connectionString.includes("?");
+  const hasSslMode = /sslmode=/i.test(connectionString);
+  if (!hasSslMode) {
+    connectionString += hasQuery ? "&sslmode=require" : "?sslmode=require";
+  }
+}
 
 console.log("🔗 Connection string:", connectionString.replace(/:[^:@]*@/, ":***@"));
 
@@ -25,6 +35,8 @@ const client = postgres(connectionString, {
   max: 10, // Maximum number of connections
   idle_timeout: 20, // Close idle connections after 20 seconds
   connect_timeout: 10, // Connection timeout
+  // Enforce TLS when required by the environment/provider
+  ssl: shouldRequireSSL ? "require" : undefined,
 });
 
 // Create drizzle instance

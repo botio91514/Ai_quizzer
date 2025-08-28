@@ -31,7 +31,8 @@ export const redis = (() => {
 })();
 
 const app = express();
-const PORT = process.env.API_PORT || 3001;
+// Render assigns PORT. Fallback to API_PORT then 3001 for local/dev
+const PORT = (process.env.PORT as unknown as number) || (process.env.API_PORT as unknown as number) || 3001;
 
 // Middleware
 // CORS: support single or comma-separated origins

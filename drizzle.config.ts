@@ -7,12 +7,10 @@ export default {
   schema: "./src/db/schema/*",
   out: "./drizzle",
   dialect: "postgresql",
+  // Use full connection string so we can target Render Postgres externally
   dbCredentials: {
-    host: process.env.DB_HOST || "localhost",
-    port: parseInt(process.env.DB_PORT || "5432"),
-    user: process.env.DB_USER || "postgres",
-    password: process.env.DB_PASSWORD || "password",
-    database: process.env.DB_NAME || "ai_quizzer",
+    url: process.env.DATABASE_URL ||
+      `postgresql://${process.env.DB_USER || "postgres"}:${process.env.DB_PASSWORD || "password"}@${process.env.DB_HOST || "localhost"}:${process.env.DB_PORT || "5432"}/${process.env.DB_NAME || "ai_quizzer"}`,
   },
   verbose: true,
   strict: true,
